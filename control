@@ -1,0 +1,9 @@
+Package: com.yourname.lockscreengravity
+Name: LockScreenGravity
+Depends: mobilesubstrate
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: Падающие кнопки фонарика и камеры на экране блокировки!
+Maintainer: YourName
+Author: YourName
+Section: Tweaks
