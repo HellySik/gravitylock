@@ -4,24 +4,11 @@ jobs:
   build:
     runs-on: macos-14
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Theos
-        run: |
-          git clone --recursive https://github.com $THEOS
-          echo "THEOS=$THEOS" >> $GITHUB_ENV
-
-      - name: Setup SDK
-        run: |
-          git clone https://github.com $THEOS/sdks
-
-      - name: Build
-        run: |
-          make package FINALPACKAGE=1
-
-      - name: Upload
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
+      - run: git clone --recursive https://github.com $THEOS && echo "THEOS=$THEOS" >> $GITHUB_ENV
+      - run: git clone https://github.com $THEOS/sdks
+      - run: make package FINALPACKAGE=1
+      - uses: actions/upload-artifact@v4
         with:
           name: Tweak-DEB
           path: packages/*.deb
