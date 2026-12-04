@@ -1,0 +1,24 @@
+name: Build Tweak
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Setup Theos
+        run: |
+          git clone --recursive https://github.com $THEOS
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+      - name: Setup iOS SDK
+        run: |
+          git clone https://github.com $THEOS/sdks
+      - name: Build Package
+        run: |
+          make package FINALPACKAGE=1
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: LockScreenGravity-DEB
+          path: packages/*.deb
+          
